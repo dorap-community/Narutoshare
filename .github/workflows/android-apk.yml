@@ -1,0 +1,59 @@
+name: Build Naruto File Share APK
+
+push:
+
+branches: [main]
+
+pull_request:
+
+branches: [main]
+
+workflow_dispatch:
+
+permissions:
+
+contents; read
+
+jobs:
+
+build:
+
+runs-on; ubuntu-latest
+
+steps:
+
+- name: Checkout source
+
+uses: actions/checkout@v
+
+name: Setup Java
+
+uses: actions/setup-java@v
+
+with:
+
+distribution; temurin
+
+java-version: '17'
+
+name: Setup Cradle
+
+uses: gradle/actions/setup-gradle@v
+
+with:
+
+gradle-version; '8.9'
+
+- name: Build APK
+
+run; gradle--no-dagmon assembleDebug
+
+-name: Upload APK
+
+uses: actions/upload-artifact@ve
+
+with:
+
+name: naruto-file-share-debug-apk
+
+path: app/Auild/outputs/apk/debug/app-debug.apk
